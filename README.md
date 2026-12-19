@@ -127,8 +127,9 @@ Deploy **3 services** from the same `backend/` image (Docker automatically inclu
 
 1. **API service** (public HTTPS, healthcheck `/readyz`):
    ```bash
-   alembic upgrade head && uvicorn documind.main:app --host 0.0.0.0 --port 8000
+   sh -c "alembic upgrade head && exec uvicorn documind.main:app --host 0.0.0.0 --port ${PORT:-8000}"
    ```
+   *(On Render Docker deployments, either leave Start Command blank to use [`Dockerfile`](Dockerfile)'s `CMD` or wrap chained commands in `sh -c "..."` as shown above.)*
 2. **Celery Worker** (horizontal scaling supported):
    ```bash
    celery -A documind.workers.celery_app worker --loglevel=info --concurrency=2
