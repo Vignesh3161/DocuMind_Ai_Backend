@@ -1,5 +1,9 @@
 #!/bin/sh
-set -eu
+set -e
 
+echo "Starting DocuMind API..."
+echo "Running database migrations..."
 alembic upgrade head
-exec uvicorn documind.main:app --host 0.0.0.0 --port "${PORT:-8000}"
+
+echo "Starting FastAPI..."
+exec uvicorn documind.main:app --host 0.0.0.0 --port "${PORT:-10000}"
