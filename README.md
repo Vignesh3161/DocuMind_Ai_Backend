@@ -125,11 +125,13 @@ See [`docker-compose.yml`](docker-compose.yml) and [`Dockerfile`](Dockerfile).
 
 Deploy **3 services** from the same `backend/` image (Docker automatically includes `tesseract-ocr` and `libmagic1`; on a bare Linux VPS install them with `sudo apt install -y tesseract-ocr libmagic1`):
 
-1. **API service** (public HTTPS, healthcheck `/readyz`):
+1. **API service** (public HTTPS, healthcheck `/readyz` or `/healthz`):
    ```bash
    /app/start.sh
    ```
-   *(Runs `alembic upgrade head` then `uvicorn documind.main:app --host 0.0.0.0 --port ${PORT:-8000}` via [`start.sh`](start.sh); leave Render's Docker Command blank or set it to `/app/start.sh`.)*
+   - Runs `alembic upgrade head` and starts `uvicorn` on `${PORT:-10000}` via [`start.sh`](start.sh).
+   - **Render Docker tip**: Leave **Docker Command** blank (or set it strictly to `/app/start.sh` — never paste `&&` or `$PORT` into Render's Docker Command box). If a service was previously created as a Python runtime and switched to Docker, recreate it as a fresh **Docker** Web Service or deploy via [`render.yaml`](render.yaml) so no hidden `Start Command` remains.
+   - **Supabase IPv4 tip**: Render containers use IPv4 outbound networking, while Supabase's direct `db.<ref>.supabase.co:5432` host defaults to IPv6. Use Supabase's **Session Pooler** URL (`...pooler.supabase.com:5432`) for `DATABASE_URL` and `DATABASE_URL_SYNC` on Render.
 2. **Celery Worker** (horizontal scaling supported):
    ```bash
    celery -A documind.workers.celery_app worker --loglevel=info --concurrency=2

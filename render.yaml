@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: documind-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: /app/start.sh
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_CHAT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_THINKING_LEVEL
+        value: minimal
+      - key: GEMINI_CHAT_INPUT_PRICE_PER_MILLION_TOKENS
+        value: "0.30"
+      - key: GEMINI_CHAT_OUTPUT_PRICE_PER_MILLION_TOKENS
+        value: "2.50"
+      - key: STORAGE_BACKEND
+        value: cloudinary
+      - key: OCR_ENABLED
+        value: "true"
+      - key: REFRESH_COOKIE_SAMESITE
+        value: none
+      - key: TRUSTED_PROXIES
+        value: "*"
+      - key: RATE_LIMIT_STORAGE_URI
+        value: memory://
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_SYNC
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CELERY_BROKER_URL
+        sync: false
+      - key: CELERY_RESULT_BACKEND
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: DocuMind
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+
+  # Optional background services (requires a paid Render plan):
+  # - type: worker
+  #   name: documind-worker
+  #   runtime: docker
+  #   dockerfilePath: ./Dockerfile
+  #   dockerCommand: celery -A documind.workers.celery_app worker --loglevel=info --concurrency=2
+  # - type: worker
+  #   name: documind-beat
+  #   runtime: docker
+  #   dockerfilePath: ./Dockerfile
+  #   dockerCommand: celery -A documind.workers.celery_app beat --loglevel=info
