@@ -1,4 +1,4 @@
-# Python & packaging
+# Byte-compiled / packaging artifacts
 __pycache__/
 *.py[cod]
 *$py.class
@@ -9,8 +9,9 @@ dist/
 build/
 wheels/
 
-# Virtual environments
+# Virtual environments (.venv, .venv312, venv, ENV)
 .venv/
+.venv*/
 venv/
 ENV/
 
@@ -23,14 +24,24 @@ ENV/
 htmlcov/
 coverage.xml
 
-# Environment files (never commit real secrets)
+# Environment files & private keys (never commit real secrets)
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# Celery runtime state
+# Celery & local Redis runtime state
 celerybeat-schedule*
 *.pid
+dump.rdb
+
+# User-specific evaluation datasets & outputs (keep *.example.* tracked)
+eval/*.json
+!eval/*.example.json
+scripts/eval/*.jsonl
+!scripts/eval/*.example.jsonl
+rag-eval*.json
 
 # Local databases, logs & scratch data
 *.db
