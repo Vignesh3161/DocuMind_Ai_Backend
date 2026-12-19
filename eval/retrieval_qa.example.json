@@ -1,0 +1,17 @@
+[
+  {
+    "query": "What is the refund window?",
+    "document": "handbook.pdf",
+    "page": 4
+  },
+  {
+    "query": "How do I request parental leave?",
+    "document": "handbook.pdf",
+    "page": 12
+  },
+  {
+    "query": "Which expenses require manager approval?",
+    "document": "expense-policy.pdf",
+    "page": 2
+  }
+]

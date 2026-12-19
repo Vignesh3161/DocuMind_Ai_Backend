@@ -1,0 +1,9 @@
+# One JSON object per line. Replace these with questions about documents you
+# have already uploaded. `document` must match the stored file name and `page`
+# is the 1-based page that contains the answer. Omit `document`/`page` to only
+# require a grounded, cited answer.
+{"question": "What is the annual leave allowance?", "document": "handbook.pdf", "page": 4}
+{"question": "How do I request reimbursement?", "document": "handbook.pdf", "page": 9}
+{"question": "Who approves travel requests?", "document": "handbook.pdf", "page": 12}
+{"question": "What is the notice period for resignation?", "document": "handbook.pdf"}
+{"question": "What are the support hours for the help desk?"}
